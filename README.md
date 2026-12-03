@@ -68,7 +68,7 @@ Le développement est partagé de manière équilibrée et modulaire entre les t
 
 ```
                   ┌──────────────────────────────────────────────┐
-                  │                 Étudiant 3                   │
+                  │                 Aymane                       │
                   │        Moteur de Jeu & Progression           │
                   │   (game.py, level_manager, score_manager)    │
                   └──────────────┬────────────────┬──────────────┘
@@ -76,25 +76,25 @@ Le développement est partagé de manière équilibrée et modulaire entre les t
             Utilise le labyrinthe│                │Utilise les entités
                                  ▼                ▼
 ┌───────────────────────────────────────┐  ┌───────────────────────────────────────┐
-│              Étudiant 1               │  │              Étudiant 2               │
+│              Oussama                  │  │              Taha                     │
 │        Labyrinthe & Algorithmes       │  │           Joueur & Ennemis            │
 │ (maze.py, maze_loader, pathfinding)   │  │   (entity.py, player.py, enemy.py)    │
 └───────────────────────────────────────┘  └───────────────────────────────────────┘
 ```
 
-### Étudiant 1 — Labyrinthe & Algorithmes (`feature/maze-pathfinding`)
+### Oussama — Labyrinthe & Algorithmes (`feature/maze-pathfinding`)
 - Représentation matricielle du labyrinthe ([`src/maze.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/maze.py)).
 - Parsing et validation des fichiers de niveaux ([`src/maze_loader.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/maze_loader.py)).
 - Algorithmes de recherche de chemin BFS et A\* ([`src/pathfinding.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/pathfinding.py)).
 - Tests unitaires associés ([`tests/test_maze.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/tests/test_maze.py), [`tests/test_pathfinding.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/tests/test_pathfinding.py)).
 
-### Étudiant 2 — Joueur & Ennemis (`feature/entities-enemies`)
+### Taha — Joueur & Ennemis (`feature/entities-enemies`)
 - Classe mère commune ([`src/entity.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/entity.py)).
 - Gestion du joueur, des déplacements légaux et des points de vie ([`src/player.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/player.py)).
 - Classe de base et spécialisations des ennemis `Hunter`, `Ambusher`, `RandomEnemy` ([`src/enemy.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/enemy.py)).
 - Tests unitaires associés ([`tests/test_entities.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/tests/test_entities.py)).
 
-### Étudiant 3 — Moteur de Jeu & Intégration (`feature/game-manager`)
+### Aymane — Moteur de Jeu & Intégration (`feature/game-manager`)
 - Orchestration de la boucle de jeu et des tours de jeu ([`src/game.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/game.py)).
 - Gestion de la progression et des transitions de niveaux ([`src/level_manager.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/level_manager.py)).
 - Calcul, historique et persistance des scores ([`src/score_manager.py`](file:///c:/Users/foura/Desktop/Maze-Hunter/src/score_manager.py)).
@@ -238,22 +238,3 @@ Pour éviter les conflits et assurer une intégration propre du code :
 5. **Revue de code & Fusion** : La Pull Request est validée par au moins un autre membre de l'équipe avant d'être fusionnée dans `main`.
 
 ---
-
-## 🗓️ Feuille de Route (Roadmap)
-
-- [x] **Sprint 1 — Initialisation & Conception**
-  - [x] Création du dépôt et de l'arborescence
-  - [x] Rédaction du cahier des charges et documentation technique (`README.md`)
-  - [x] Définition des conventions et signatures des méthodes
-- [ ] **Sprint 2 — Cœur Métier & Algorithmes (Sans GUI)**
-  - [ ] Implémentation de `Maze` et `MazeLoader`
-  - [ ] Implémentation des algorithmes BFS et A\* dans `PathFinder`
-  - [ ] Implémentation de la hiérarchie `Entity`, `Player` et `Enemy`
-  - [ ] Validation complète par les tests unitaires (`pytest`)
-- [ ] **Sprint 3 — Moteur de Jeu & Intégration Terminal**
-  - [ ] Implémentation de `Game`, `LevelManager` et `ScoreManager`
-  - [ ] Première version jouable dans le terminal
-- [ ] **Sprint 4 — Interface Graphique & Finitions**
-  - [ ] Intégration de l'interface Pygame (sprites, animations, interface utilisateur)
-  - [ ] Écran titre, menu pause, gestion des victoires / défaites
-  - [ ] Préparation du support de soutenance et démonstration

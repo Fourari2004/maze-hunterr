@@ -29,3 +29,29 @@ class Entity:
         self._col = col
         self._direction = (0,0)
 
+# 4. GETTERS AVEC @property (ENCAPSULATION) :
+#    - Définir @property def position(self) -> Tuple[int, int]:
+#        -> Doit retourner le tuple (self._row, self._col)
+#    - Définir @property def row(self) -> int:
+#        -> Doit retourner la ligne self._row
+#    - Définir @property def col(self) -> int:
+#        -> Doit retourner la colonne self._col
+#    - Définir @property def direction(self) -> Tuple[int, int]:
+#        -> Doit retourner la direction actuelle self._direction
+
+    @property
+    def position(self):
+        return self._row, self._col
+
+    @property
+    def row(self):
+        return self._row
+
+    @property
+    def col(self):
+        return self._col
+
+    @property
+    def direction(self):
+        return self._direction
+    

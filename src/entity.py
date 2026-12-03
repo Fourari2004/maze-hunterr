@@ -69,3 +69,25 @@ class Entity:
 
         return maze.is_walkable((new_row, new_col))
 
+# 6. MÉTHODE move(self, direction: Tuple[int, int], maze: Any) -> bool :
+#    - Enregistrer la nouvelle direction dans self._direction = direction
+#    - Vérifier si le mouvement est possible (utiliser self.can_move)
+#    - Si oui :
+#        - Mettre à jour self._row et self._col avec les nouvelles coordonnées
+#        - Retourner True
+#    - Si non :
+#        - Ne pas modifier les coordonnées
+#        - Retourner False
+
+    def move(self, direction):
+        self._direction = direction
+
+        if self.can_move(direction, maze) :
+            new_row = self._row + direction[0]
+            new_col = self._col + direction[1]
+            return True
+        
+        else: 
+            return False
+
+

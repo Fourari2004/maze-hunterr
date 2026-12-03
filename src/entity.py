@@ -55,3 +55,17 @@ class Entity:
     def direction(self):
         return self._direction
     
+# 5. MÉTHODE can_move(self, direction: Tuple[int, int], maze: Any) -> bool :
+#    - Calculer la coordonnée de destination :
+#        new_row = self._row + direction[0]
+#        new_col = self._col + direction[1]
+#    - Demander au labyrinthe si la case est praticable :
+#        maze.is_walkable((new_row, new_col))
+#    - Retourner True si la case est accessible, False sinon.
+
+    def can_move(self, direction, maze):
+        new_row = self._row + direction[0]
+        new_col = self._col + direction[1]
+
+        return maze.is_walkable((new_row, new_col))
+

@@ -19,4 +19,13 @@ from typing import Any, Tuple
 
 class Entity:
 
-    pass
+# 3. MÉTHODE __init__(self, row: int, col: int) :
+#    - Initialiser la coordonnée de ligne protégée : self._row = row
+#    - Initialiser la coordonnée de colonne protégée : self._col = col
+#    - Initialiser la direction protégée : self._direction = (0, 0)
+
+    def __init__(self, row, col):
+        self._row = row
+        self._col = col
+        self._direction = (0,0)
+

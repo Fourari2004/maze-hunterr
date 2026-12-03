@@ -91,3 +91,12 @@ class Entity:
             return False
 
 
+# 7. MÉTHODE set_position(self, row: int, col: int) -> None :
+#    - Mettre à jour directement self._row = row et self._col = col
+#    - Remettre éventuellement self._direction à (0, 0)
+
+    def set_position(self, row, col):
+        self._row = row
+        self._col = col
+        self._direction = (0,0)
+

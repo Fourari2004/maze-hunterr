@@ -20,4 +20,18 @@ from src.entity import Entity
 
 class Player(Entity):
 
-    pass
+# 3. CONSTANTE DE CLASSE (DIRECTIONS) :
+#    - Définir un dictionnaire DIRECTIONS qui associe le nom de la touche/action
+#      au tuple de déplacement correspondant :
+#        "UP": (-1, 0)
+#        "DOWN": (1, 0)
+#        "LEFT": (0, -1)
+#        "RIGHT": (0, 1)
+
+    DIRECTIONS = {
+        "UP": (-1, 0),
+        "DOWN": (1, 0),
+        "LEFT": (0, -1),
+        "RIGHT": (0, 1),
+    }
+

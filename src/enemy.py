@@ -134,3 +134,28 @@ class Ambusher(Enemy):
             key=lambda pos: abs(pos[0] - target[0]) + abs(pos[1] - target[1])
         )
 
+# -----------------------------------------------------------------------------
+# 5. SOUS-CLASSE 3 : RandomEnemy(Enemy) — LE RÔDEUR ALÉATOIRE
+# -----------------------------------------------------------------------------
+#    - Méthode __init__(self, row: int, col: int) :
+#        * Appeler super().__init__(row, col, name="RandomEnemy")
+#
+#    - Méthode choose_move(self, maze, player) :
+#        * Récupérer les cases voisines libres : neighbors = maze.get_neighbors(self.position)
+#        * Si neighbors n'est pas vide :
+#            - Choisir une case au hasard : random.choice(neighbors)
+#            - Retourner cette case
+#        * Si aucun voisin n'est libre, retourner None.
+
+class RandomEnemy(Enemy):
+
+    def __init__(self, row, col):
+        super().__init__(row, col, name="RandomEnemy")
+
+    def choose_move(self, maze, player):
+        neighbors = maze.get_neighbors(self.position)
+        if not neighbors:
+            return None
+
+        return random.choice(neighbors)
+# =============================================================================

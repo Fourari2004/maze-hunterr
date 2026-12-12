@@ -12,8 +12,6 @@
 #    - Importer les types utiles depuis le module `typing` si besoin :
 #      ex: Tuple, Optional, Any
 
-from typing import Any, Tuple
-
 # 2. DÉFINITION DE LA CLASSE :
 #    - Déclarer la classe `Entity`.
 
@@ -79,16 +77,17 @@ class Entity:
 #        - Ne pas modifier les coordonnées
 #        - Retourner False
 
-    def move(self, direction):
+    def move(self, direction, maze):
         self._direction = direction
 
-        if self.can_move(direction, maze) :
+        if self.can_move(direction, maze):
             new_row = self._row + direction[0]
             new_col = self._col + direction[1]
+            self._row = new_row
+            self._col = new_col
             return True
-        
-        else: 
-            return False
+
+        return False
 
 
 # 7. MÉTHODE set_position(self, row: int, col: int) -> None :

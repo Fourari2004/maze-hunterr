@@ -63,3 +63,33 @@ class Enemy(Entity, ABC):
         d_col = target[1] - self.col
         return self.move((d_row, d_col), maze)
 
+# -----------------------------------------------------------------------------
+# 3. SOUS-CLASSE 1 : Hunter(Enemy) — LE CHASSEUR
+# -----------------------------------------------------------------------------
+#    - Méthode __init__(self, row: int, col: int) :
+#        * Appeler super().__init__(row, col, name="Hunter")
+#
+#    - Méthode choose_move(self, maze, player) :
+#        * Récupérer les cases voisines libres : neighbors = maze.get_neighbors(self.position)
+#        * Si aucune case voisine n'est disponible, retourner None.
+#        * Sinon, trouver parmi ces voisins celui qui a la distance de Manhattan
+#          la plus petite vers le joueur :
+#            distance = abs(voisin[0] - player.row) + abs(voisin[1] - player.col)
+#        * Astuce : vous pouvez utiliser min(neighbors, key=lambda pos: abs(pos[0]-player.row) + abs(pos[1]-player.col))
+#        * Retourner la meilleure case (row, col).
+
+class Hunter(Enemy):
+
+    def __init__(self, row, col):
+        super().__init__(row, col, name="Hunter")
+
+    def choose_move(self, maze, player):
+        neighbors = maze.get_neighbors(self.position)
+        if not neighbors:
+            return None
+
+        return min(
+            neighbors,
+            key=lambda pos: abs(pos[0] - player.row) + abs(pos[1] - player.col)
+        )
+

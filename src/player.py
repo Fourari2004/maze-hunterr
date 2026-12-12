@@ -47,3 +47,29 @@ class Player(Entity):
         self._spawn_pos = (row, col)
         self._keys = 0
 
+# 5. GETTERS AVEC @property :
+#    - Définir @property def lives(self) :
+#        -> Retourne le nombre de vies actuel (self._lives)
+#    - Définir @property def is_alive(self) :
+#        -> Retourne True si self._lives > 0, sinon False
+#    - Définir @property def spawn_pos(self) :
+#        -> Retourne le tuple de la position initiale de réapparition
+#    - Définir @property def keys(self) :
+#        -> Retourne le nombre de clés ramassées
+
+    @property
+    def lives(self):
+        return self._lives
+
+    @property
+    def is_alive(self):
+        return self._lives > 0
+
+    @property
+    def spawn_pos(self):
+        return self._spawn_pos
+
+    @property
+    def keys(self):
+        return self._keys
+

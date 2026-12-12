@@ -35,3 +35,15 @@ class Player(Entity):
         "RIGHT": (0, 1),
     }
 
+# 4. MÉTHODE __init__(self, row: int, col: int, initial_lives: int = 3) :
+#    - Appeler le constructeur de la classe mère : super().__init__(row, col)
+#    - Initialiser l'attribut protégé du nombre de vies : self._lives = initial_lives
+#    - Sauvegarder la position de spawn de départ : self._spawn_pos = (row, col)
+#    - (Optionnel) Initialiser l'inventaire ou le compteur de clés : self._keys = 0
+
+    def __init__(self, row, col, initial_lives=3):
+        super().__init__(row, col)
+        self._lives = initial_lives
+        self._spawn_pos = (row, col)
+        self._keys = 0
+

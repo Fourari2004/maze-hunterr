@@ -81,3 +81,10 @@ class Player(Entity):
         self._lives = max(0, self._lives - amount)
         return self.is_alive
 
+# 7. MÉTHODE respawn(self) :
+#    - Replacer le joueur à son point de spawn d'origine :
+#        self.set_position(self._spawn_pos[0], self._spawn_pos[1])
+
+    def respawn(self):
+        self.set_position(self._spawn_pos[0], self._spawn_pos[1])
+

@@ -88,3 +88,21 @@ class Player(Entity):
     def respawn(self):
         self.set_position(self._spawn_pos[0], self._spawn_pos[1])
 
+# 8. MÉTHODE move_by_name(self, direction_name: str, maze) :
+#    - Convertir le nom de direction en majuscules (ex: direction_name.upper())
+#    - Vérifier si ce nom existe dans self.DIRECTIONS
+#    - Si oui :
+#        - Récupérer le tuple de déplacement correspondant
+#        - Appeler self.move(direction_tuple, maze) et renvoyer son résultat
+#    - Si non :
+#        - Retourner False
+
+    def move_by_name(self, direction_name, maze):
+        direction_name = direction_name.upper()
+
+        if direction_name not in self.DIRECTIONS:
+            return False
+
+        direction = self.DIRECTIONS[direction_name]
+        return self.move(direction, maze)
+# =============================================================================

@@ -73,3 +73,11 @@ class Player(Entity):
     def keys(self):
         return self._keys
 
+# 6. MÉTHODE take_damage(self, amount: int = 1) :
+#    - Réduire le nombre de vies : self._lives = max(0, self._lives - amount)
+#    - Retourner self.is_alive (True s'il survit, False si mort / Game Over)
+
+    def take_damage(self, amount=1):
+        self._lives = max(0, self._lives - amount)
+        return self.is_alive
+

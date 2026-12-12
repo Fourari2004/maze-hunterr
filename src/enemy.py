@@ -93,3 +93,44 @@ class Hunter(Enemy):
             key=lambda pos: abs(pos[0] - player.row) + abs(pos[1] - player.col)
         )
 
+# -----------------------------------------------------------------------------
+# 4. SOUS-CLASSE 2 : Ambusher(Enemy) — L'EMBUSQUÉ
+# -----------------------------------------------------------------------------
+#    - Méthode __init__(self, row: int, col: int, lookahead: int = 2) :
+#        * Appeler super().__init__(row, col, name="Ambusher")
+#        * Enregistrer le pas d'anticipation : self.lookahead = lookahead
+#
+#    - Méthode choose_move(self, maze, player) :
+#        * Récupérer les cases voisines libres : neighbors = maze.get_neighbors(self.position)
+#        * Si neighbors est vide, retourner None.
+#        * Calculer la position prédite du joueur :
+#            target_row = player.row + player.direction[0] * self.lookahead
+#            target_col = player.col + player.direction[1] * self.lookahead
+#        * Si la case cible n'est pas praticable selon maze.is_walkable((target_row, target_col)),
+#          se rabattre sur la position directe du joueur : (player.row, player.col)
+#        * Choisir parmi neighbors la case qui minimise la distance de Manhattan vers cette cible.
+#        * Retourner cette case (row, col).
+
+class Ambusher(Enemy):
+
+    def __init__(self, row, col, lookahead=2):
+        super().__init__(row, col, name="Ambusher")
+        self.lookahead = lookahead
+
+    def choose_move(self, maze, player):
+        neighbors = maze.get_neighbors(self.position)
+        if not neighbors:
+            return None
+
+        target_row = player.row + player.direction[0] * self.lookahead
+        target_col = player.col + player.direction[1] * self.lookahead
+        target = (target_row, target_col)
+
+        if not maze.is_walkable(target):
+            target = player.position
+
+        return min(
+            neighbors,
+            key=lambda pos: abs(pos[0] - target[0]) + abs(pos[1] - target[1])
+        )
+

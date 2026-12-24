@@ -1,7 +1,7 @@
 from collections import deque
 import heapq
 from typing import List, Tuple, Optional, Dict
-from src.maze import Maze
+from maze import Maze
 
 
 class PathFinder:

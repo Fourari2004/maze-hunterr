@@ -12,7 +12,7 @@
 #    - Importer les types utiles (`Tuple`) depuis `typing`
 
 from typing import Tuple
-from src.entity import Entity
+from entity import Entity
 
 # 2. DÉFINITION DE LA CLASSE :
 #    - Déclarer la classe `Player` qui hérite de `Entity` :

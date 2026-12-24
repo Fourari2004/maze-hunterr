@@ -1,6 +1,6 @@
 import os
 from typing import Dict, Any, List, Tuple
-from src.maze import Maze
+from maze import Maze
 
 
 class MazeLoader:

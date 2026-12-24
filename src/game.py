@@ -1,10 +1,10 @@
 # Moteur principal du jeu Maze Hunter
 
-from src.enemy import Ambusher, Hunter, RandomEnemy
-from src.level_manager import LevelManager
-from src.maze_loader import MazeLoader
-from src.player import Player
-from src.score_manager import ScoreManager
+from enemy import Ambusher, Hunter, RandomEnemy
+from level_manager import LevelManager
+from maze_loader import MazeLoader
+from player import Player
+from score_manager import ScoreManager
 
 
 class Game:
@@ -17,6 +17,8 @@ class Game:
         self._maze = None
         self._player = None
         self._enemies = []
+        self._level_enemy_spawns = []
+        self._enemy_count_override = None
         self._exit_pos = None
         self._keys = []
         self._doors = []
@@ -44,9 +46,24 @@ class Game:
         return self._score_manager.score
 
     @property
+    def score_manager(self):
+        # Expose le gestionnaire pour les actions de jeu qui attribuent des points
+        return self._score_manager
+
+    @property
+    def keys_remaining(self):
+        # Retourne les positions des cles restant a ramasser
+        return tuple(self._keys)
+
+    @property
     def level_number(self):
         # Retourne le numero du niveau actuel
         return self._level_manager.current_level_number
+
+    @property
+    def exit_pos(self):
+        # Retourne la position de la sortie du niveau courant
+        return self._exit_pos
 
     def is_game_over(self):
         # Retourne True si le joueur a perdu
@@ -72,15 +89,69 @@ class Game:
             spawn = (1, 1)
         self._player = Player(spawn[0], spawn[1])
 
-        # Cree les ennemis selon leur type
-        self._enemies = []
-        for enemy_type, pos in data["enemies"]:
+        self._level_enemy_spawns = data["enemies"]
+        self._enemies = self._build_enemies(
+            self._level_enemy_spawns,
+            self._enemy_count_override,
+        )
+
+    def set_enemy_count(self, count):
+        if isinstance(count, bool) or not isinstance(count, int) or count < 1:
+            raise ValueError("Le nombre d'ennemis doit etre un entier positif.")
+
+        enemies = None
+        if self._maze is not None:
+            enemies = self._build_enemies(self._level_enemy_spawns, count)
+
+        self._enemy_count_override = count
+        if enemies is not None:
+            self._enemies = enemies
+
+    def _build_enemies(self, spawns, count=None):
+        target_count = len(spawns) if count is None else count
+        selected_spawns = list(spawns[:target_count])
+
+        if target_count > len(selected_spawns):
+            occupied = {
+                self._player.position,
+                self._exit_pos,
+                *self._keys,
+                *self._doors,
+                *(pos for _, pos in selected_spawns),
+            }
+            candidates = [
+                (row, col)
+                for row in range(self._maze.height)
+                for col in range(self._maze.width)
+                if self._maze.get_cell((row, col)) == "."
+                and (row, col) not in occupied
+            ]
+            player_row, player_col = self._player.position
+            candidates.sort(
+                key=lambda pos: (
+                    abs(pos[0] - player_row) + abs(pos[1] - player_col),
+                    pos,
+                ),
+                reverse=True,
+            )
+            extra_count = target_count - len(selected_spawns)
+            if len(candidates) < extra_count:
+                raise ValueError("Le niveau ne contient pas assez de cases libres.")
+
+            enemy_types = [enemy_type for enemy_type, _ in spawns] or ["Hunter"]
+            for index in range(extra_count):
+                enemy_type = enemy_types[index % len(enemy_types)]
+                selected_spawns.append((enemy_type, candidates[index]))
+
+        enemies = []
+        for enemy_type, pos in selected_spawns:
             if enemy_type == "Hunter":
-                self._enemies.append(Hunter(pos[0], pos[1]))
+                enemies.append(Hunter(pos[0], pos[1]))
             elif enemy_type == "Ambusher":
-                self._enemies.append(Ambusher(pos[0], pos[1]))
+                enemies.append(Ambusher(pos[0], pos[1]))
             elif enemy_type == "RandomEnemy":
-                self._enemies.append(RandomEnemy(pos[0], pos[1]))
+                enemies.append(RandomEnemy(pos[0], pos[1]))
+        return enemies
 
     def step(self, action):
         # Execute un tour de jeu (action = UP, DOWN, LEFT, RIGHT)
@@ -108,7 +179,7 @@ class Game:
             return True
 
         # Verifie si le joueur atteint la sortie
-        if self._player.position == self._exit_pos:
+        if self._player.position == self._exit_pos and not self._keys:
             self._score_manager.add_points(100)
             if self._level_manager.has_next_level():
                 self._level_manager.next_level()
@@ -117,13 +188,18 @@ class Game:
                 self._victory = True
             return True
 
-        # Deplace chaque ennemi
+        return moved
+
+    def update_enemies(self):
+        # Fait poursuivre le joueur par les ennemis, independamment de ses pas
+        if self._game_over or self._victory:
+            return False
+
         for enemy in self._enemies:
             enemy.update(self._maze, self._player)
 
-        # Verifie collision apres le deplacement des ennemis
         self._check_collisions()
-        return moved
+        return True
 
     def _check_collisions(self):
         # Verifie si un ennemi touche le joueur
@@ -143,6 +219,14 @@ class Game:
         # Reinitialise toute la partie depuis le debut
         self._score_manager.reset()
         self._level_manager.reset()
+        self._game_over = False
+        self._victory = False
+        self.load_level()
+
+    def advance_level(self):
+        # Passe au niveau suivant ou recommence au premier apres le dernier
+        if not self._level_manager.next_level():
+            self._level_manager.reset()
         self._game_over = False
         self._victory = False
         self.load_level()

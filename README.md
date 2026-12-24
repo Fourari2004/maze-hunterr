@@ -215,6 +215,59 @@ L'écran reprend l'illustration de `assets/screens/title_screen.jpg`. Appuyez su
 Entrée ou Espace pour signaler le démarrage, sur Échap pour fermer, ou utilisez
 la croix de la fenêtre. La partie jouable reste accessible avec `python main.py`.
 
+### Créer un exécutable Windows autonome
+Depuis PowerShell à la racine du projet, avec PyInstaller installé :
+```powershell
+python -m PyInstaller --clean --noconfirm MazeHunter.spec
+```
+L'exécutable autonome est créé dans `dist/MazeHunter.exe`. Le fichier contient
+les ressources du jeu et peut être déplacé sans le dossier `_internal`.
+
+### Compiler l'application Android (APK)
+Le build Android utilise Buildozer et doit être lancé sous Linux ou WSL2.
+Le jeu inclut des commandes tactiles pour les menus, les déplacements et le tir.
+
+Sous Windows avec Docker Desktop, depuis PowerShell à la racine du projet :
+```powershell
+# Installer une version stable du SDK (une seule fois dans le cache Docker)
+docker run --rm `
+    --volume "$env:USERPROFILE\.buildozer:/home/user/.buildozer" `
+    --entrypoint /bin/bash `
+    kivy/buildozer:latest `
+    -c "SDK=/home/user/.buildozer/android/platform/android-sdk; yes | `$SDK/tools/bin/sdkmanager --sdk_root=`$SDK platform-tools 'platforms;android-36' 'build-tools;36.1.0'"
+
+# Compiler l'APK
+docker run --rm `
+    --volume "$env:USERPROFILE\.buildozer:/home/user/.buildozer" `
+    --volume "${PWD}:/home/user/hostcwd" `
+    --entrypoint /bin/bash `
+    kivy/buildozer:latest `
+    -c "/home/user/.venv/bin/buildozer android debug"
+```
+Cette commande lance Buildozer dans un conteneur Linux; elle ne nécessite pas
+d'installer Buildozer dans PowerShell et ne démarre pas le jeu.
+L'installation SDK utilise un build-tools stable, car le dernier aperçu publié
+peut être mal interprété par certaines versions de Buildozer.
+
+Sous Ubuntu/WSL2, depuis la racine du projet :
+```bash
+sudo apt update
+sudo apt install -y git zip unzip openjdk-17-jdk python3-pip python3-venv \
+    python3-dev ant autoconf libtool pkg-config zlib1g-dev libncurses5-dev \
+    libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev automake \
+    autopoint gettext ccache lbzip2
+python3 -m venv .venv-android
+source .venv-android/bin/activate
+python -m pip install --upgrade pip
+python -m pip install git+https://github.com/kivy/buildozer
+python -m pip install legacy-cgi setuptools cython==0.29.34
+buildozer android debug
+```
+Buildozer télécharge automatiquement le SDK/NDK requis lors du premier build.
+L'APK de débogage est généré dans `bin/`. Sous WSL, gardez le projet dans le
+système de fichiers Linux (par exemple `~/Maze_Hunter`) plutôt que sous `/mnt/c`
+pour éviter les erreurs de compilation et accélérer le build.
+
 ---
 
 ## 🌿 Workflow Git & Collaboration

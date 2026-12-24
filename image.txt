@@ -1,0 +1,53 @@
+Crée une feuille de sprites 5 × 5 en vue de dessus pour un jeu de labyrinthe dungeon.
+
+Canvas carré de 2048 × 2048 pixels, divisé en une grille régulière de 25 cases, sans marges entre les cases. Chaque tuile fait exactement 409 × 409 pixels et doit être indépendante, complète et lisible.
+
+Style : pixel art RPG sombre, fantaisie médiévale, fortement détaillé, ombres légères, couleurs cohérentes, rendu net 2D. Utiliser une palette bleu nuit, gris pierre, marron bois, vert mousse, rouge orange pour la lave et cyan pour la magie.
+
+Chaque case doit représenter un élément utilisable dans un jeu de labyrinthe :
+
+Ligne 1 - Sols :
+1. Sol en pierre grise sombre et irrégulière.
+2. Chemin de terre avec petits cailloux.
+3. Sol constitué de planches de bois horizontal.
+4. Grande dalle de pierre avec blason ailé et couronne.
+5. Pierre carrée envahie par mousse verte.
+
+Ligne 2 - Murs :
+6. Mur droit en pierre avec deux anneaux métalliques.
+7. Mur droit avec torche allumée.
+8. Angle de mur extérieur : coin supérieur gauche.
+9. Mur avec jonction en croix décorée de chaînes.
+10. Mur avec jonction en croix sans décoration.
+
+Ligne 3 - Obstacles :
+11. Barricade en bois avec deux poteaux.
+12. Tonneau en bois cerclé de métal.
+13. Caisse en bois renforcée de métal rouillé.
+14. Coffre en bois fermé avec serrure centrale.
+15. Coffre fermé avec chaînes et cadenas.
+
+Ligne 4 - Pièges :
+16. Fosse remplie de lave bouillonnante.
+17. Fosse carrée avec pics métalliques rétractables.
+18. Fosse avec pointes naturelles en pierre.
+19. Fosse avec flammes jaillissant du sol.
+20. Dalle avec cercle magique orange lumineux.
+
+Ligne 5 - Portes et cuves :
+21. Porte verrouillée sous une arche de pierre.
+22. Cuve alchimique verte remplie d'acide.
+23. Cuve alchimique bleue remplie d'énergie ou d'eau.
+24. Cuve alchimique cyan avec anneau central.
+25. Cuve alchimique orange remplie de potion de feu.
+
+Les tuiles doivent être parfaitement alignées sur la grille. Les murs doivent correspondre sur leurs côtés pour permettre les connexions horizontales, verticales, en angle et en croix.
+
+Éviter :
+- Texte, lettres, nombres, cadre, bordure globale ou logo
+- Éléments débordant de leur case
+- Éléments coupés ou recadrés
+- Images au hasard hors de la grille
+- Ombres qui recouvrent plusieurs cases
+- Style réaliste, 3D, isométrique ou photographie
+- Incohérence d'échelle entre les tuiles
